@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drivetrain Notes - Bhanu Kumar</title>
+<meta name="description" content="A product marketing study built around Drivetrain: in-app adoption, competitive positioning, GTM data, and asset samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0D12;
+    --bg-elev: #141822;
+    --bg-elev-2: #1A1F2B;
+    --line: #2A323F;
+    --line-soft: #1D2330;
+    --ink: #ECE8DD;
+    --ink-dim: #A7ACB8;
+    --ink-faint: #7E8492;
+    --gold: #D9A441;
+    --gold-soft: rgba(217,164,65,0.14);
+    --gold-border: rgba(217,164,65,0.45);
+    --slate: #7FA8CC;
+    --slate-soft: rgba(127,168,204,0.14);
+    --serif: 'Fraunces', serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--gold-soft); color:var(--ink);}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  #progress{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:var(--gold); z-index:200; transition:width 0.08s linear;
+  }
+
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:150;
+    background:rgba(11,13,18,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.04em;
+    color:var(--ink); text-decoration:none; display:flex; gap:8px; align-items:baseline;
+  }
+  .brand b{color:var(--gold); font-weight:600;}
+  .brand span.sep{color:var(--ink-faint);}
+  .navlinks{display:flex; gap:20px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.05em;
+    text-decoration:none; color:var(--ink-dim); transition:color 0.2s ease;
+  }
+  .navlinks a:hover{color:var(--gold);}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .hamburger span{width:20px; height:1.5px; background:var(--ink); display:block;}
+  .mobile-menu{
+    position:fixed; top:0; right:0; height:100vh; width:78%; max-width:320px;
+    background:var(--bg-elev); border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform 0.32s ease;
+    z-index:160; padding:90px 28px 28px; display:flex; flex-direction:column; gap:20px;
+    overflow-y:auto;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{
+    font-family:var(--mono); font-size:14px; text-transform:uppercase; letter-spacing:0.04em;
+    text-decoration:none; color:var(--ink-dim);
+  }
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:155; opacity:0; pointer-events:none; transition:opacity 0.3s ease;}
+  .scrim.show{opacity:1; pointer-events:auto;}
+
+  @media (max-width:880px){
+    .navlinks{display:none;}
+    .hamburger{display:flex;}
+  }
+
+  section{padding:96px 0; border-bottom:1px solid var(--line-soft);}
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); margin:0 0 18px;
+  }
+  .eyebrow.slate{color:var(--slate);}
+  h2.head{
+    font-family:var(--serif); font-weight:500; font-size:clamp(28px,3.6vw,42px);
+    line-height:1.2; margin:0 0 18px; max-width:19ch;
+  }
+  p.lede{color:var(--ink-dim); font-size:17px; max-width:62ch; margin:0 0 8px;}
+  .subhead{
+    font-family:var(--serif); font-weight:500; font-size:19px; color:var(--ink);
+    margin:48px 0 18px;
+  }
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* hero */
+  .hero{padding:150px 0 90px; border-bottom:1px solid var(--line-soft);}
+  .hero .eyebrow{margin-bottom:22px;}
+  h1{
+    font-family:var(--serif); font-weight:500; font-size:clamp(34px,5.4vw,58px);
+    line-height:1.08; margin:0 0 20px; max-width:16ch; letter-spacing:-0.01em;
+  }
+  .hero-sub{color:var(--ink-dim); font-size:18px; max-width:52ch; margin:0 0 48px;}
+
+  /* model widget */
+  .model-shell{
+    background:var(--bg-elev); border:1px solid var(--line); border-radius:3px;
+    padding:28px clamp(16px,3vw,32px); max-width:680px;
+  }
+  .model-row{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:14px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .model-row:last-child{border-bottom:none;}
+  .model-row .left{display:flex; flex-direction:column; gap:4px;}
+  .model-row .label{font-family:var(--mono); font-size:13px; color:var(--ink-dim); letter-spacing:0.01em;}
+  .model-row .formula{font-family:var(--mono); font-size:11px; color:var(--ink-faint);}
+  .model-row .value{
+    font-family:var(--mono); font-size:17px; font-weight:500; color:var(--ink);
+    transition:color 0.4s ease; flex-shrink:0;
+  }
+  .model-row .value.flash{color:var(--gold);}
+  .driver-row{flex-direction:column; align-items:stretch; padding-bottom:22px;}
+  .driver-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;}
+  .driver-top .value{font-size:17px; color:var(--gold);}
+  .slider-track{
+    position:relative; height:4px; background:var(--line); border-radius:2px; width:100%;
+    touch-action:none;
+  }
+  .slider-fill{
+    position:absolute; left:0; top:0; height:100%; background:var(--gold-soft);
+    border-radius:2px; width:30%;
+  }
+  .slider-handle{
+    position:absolute; top:50%; left:30%; width:18px; height:18px; border-radius:50%;
+    background:var(--gold); transform:translate(-50%,-50%); cursor:grab;
+    box-shadow:0 0 0 4px rgba(217,164,65,0.18);
+    will-change:left;
+  }
+  .slider-handle:active{cursor:grabbing;}
+  .slider-handle:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+  .highlight-row .value{color:var(--gold); font-size:19px;}
+  .model-caption{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin:18px 0 0; letter-spacing:0.02em;
+  }
+
+  /* funnel */
+  .funnel{display:flex; gap:0; align-items:stretch; margin:40px 0 12px; flex-wrap:wrap;}
+  .funnel-stage{
+    flex:1; min-width:130px; border:1px solid var(--line); background:var(--bg-elev);
+    padding:18px 16px; position:relative;
+  }
+  .funnel-stage + .funnel-stage{border-left:none;}
+  .funnel-stage .stage-label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:10px;}
+  .funnel-stage .stage-name{font-family:var(--serif); font-size:18px; color:var(--ink); margin:0;}
+  .funnel-stage .bar{height:6px; background:var(--line); border-radius:3px; margin-top:14px; overflow:hidden;}
+  .funnel-stage .bar span{display:block; height:100%; background:var(--gold);}
+  .funnel-stage.gap{background:var(--gold-soft); border-color:var(--gold-border);}
+  .gap-flag{
+    position:absolute; top:10px; right:10px; font-family:var(--mono); font-size:9px;
+    text-transform:uppercase; letter-spacing:0.05em; color:var(--gold); background:var(--bg);
+    padding:2px 6px; border:1px solid var(--gold-border); border-radius:2px;
+  }
+  .funnel-note{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin:14px 0 0;}
+  @media (max-width:700px){
+    .funnel{flex-direction:column;}
+    .funnel-stage + .funnel-stage{border-left:1px solid var(--line); border-top:none;}
+  }
+
+  .recs{list-style:none; margin:0; padding:0; display:grid; gap:18px;}
+  .recs li{
+    display:grid; grid-template-columns:28px 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--line-soft);
+  }
+  .recs li:first-child{border-top:none;}
+  .recs .n{font-family:var(--mono); color:var(--gold); font-size:13px;}
+  .recs p{margin:0; color:var(--ink-dim); font-size:15.5px; max-width:58ch;}
+  .recs strong{color:var(--ink); font-weight:500;}
+
+  .metric-tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .metric-tag{
+    font-family:var(--mono); font-size:12px; color:var(--ink-dim); border:1px solid var(--line);
+    padding:9px 14px; border-radius:2px; background:var(--bg-elev-2);
+  }
+
+  /* GTM signals chart */
+  .chart{margin-top:36px; max-width:680px;}
+  .chart-group-label{
+    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--ink-faint); margin:0 0 12px;
+  }
+  .chart-group-label:not(:first-child){margin-top:26px;}
+  .chart-row{display:flex; align-items:center; gap:12px; margin-bottom:9px;}
+  .chart-label{font-family:var(--mono); font-size:12.5px; color:var(--ink-dim); width:150px; flex-shrink:0;}
+  .chart-bar{flex:1; height:8px; background:var(--line-soft); border-radius:2px; overflow:hidden;}
+  .chart-bar span{display:block; height:100%; background:var(--gold); border-radius:2px;}
+  .chart-row.friction .chart-bar span{background:var(--slate);}
+  .chart-count{font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); width:24px; text-align:right; flex-shrink:0;}
+  .chart-caption{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:22px;}
+
+  /* 2x2 map */
+  .map-wrap{display:flex; gap:40px; align-items:flex-start; flex-wrap:wrap; margin-top:36px;}
+  .map-box{
+    position:relative; width:min(420px,100%); aspect-ratio:1/1; border:1px solid var(--line);
+    background:
+      linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+    background-size:50% 50%; background-position:center; flex-shrink:0;
+  }
+  .axis-label{
+    position:absolute; font-family:var(--mono); font-size:10px; color:var(--ink-faint);
+    letter-spacing:0.04em; text-transform:uppercase; white-space:nowrap;
+  }
+  .axis-label.left{left:-10px; top:50%; transform:translate(-100%,0) rotate(0deg); writing-mode:vertical-rl; text-orientation:mixed;}
+  .axis-label.bottom{bottom:-24px; left:50%; transform:translateX(-50%);}
+  .point{position:absolute; transform:translate(-50%,-50%); width:78px; text-align:center;}
+  .point .dot{width:9px; height:9px; border-radius:50%; background:var(--ink-faint); margin:0 auto 6px;}
+  .point.lead .dot{background:var(--gold); width:13px; height:13px; box-shadow:0 0 0 5px var(--gold-soft);}
+  .point .pname{font-family:var(--mono); font-size:10.5px; line-height:1.25; color:var(--ink-dim);}
+  .point.lead .pname{color:var(--gold); font-weight:600;}
+  .map-legend{flex:1; min-width:220px;}
+  .map-legend p{color:var(--ink-dim); font-size:15px; margin:0 0 14px;}
+  .map-caption{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:26px; max-width:680px;}
+
+  /* tabs */
+  .tabs{margin-top:36px;}
+  .tab-buttons{display:flex; gap:0; border-bottom:1px solid var(--line);}
+  .tab-btn{
+    font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em;
+    background:none; border:none; color:var(--ink-faint); padding:12px 0; margin-right:32px;
+    cursor:pointer; border-bottom:2px solid transparent; transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .tab-btn.active{color:var(--gold); border-bottom-color:var(--gold);}
+  .tab-panel{display:none; padding-top:28px;}
+  .tab-panel.active{display:block;}
+  .quote-block{
+    font-family:var(--serif); font-size:clamp(19px,2.4vw,24px); line-height:1.45; color:var(--ink);
+    max-width:54ch; font-style:italic; font-weight:400; margin:0;
+  }
+  .quote-tag{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:16px; letter-spacing:0.02em;}
+
+  /* voice of customer */
+  .patterns{margin-top:32px; max-width:680px;}
+  .pattern-row{
+    display:grid; grid-template-columns:84px 1fr; gap:16px; padding:18px 0;
+    border-top:1px solid var(--line-soft); align-items:start;
+  }
+  .pattern-row:first-child{border-top:none;}
+  .pattern-tag{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate);}
+  .pattern-row p{margin:0; color:var(--ink-dim); font-size:15px; max-width:56ch;}
+  .insight-box{margin-top:36px; border-left:2px solid var(--gold); padding:2px 0 2px 22px; max-width:680px;}
+  .insight-label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); margin:0 0 8px;}
+  .insight-text{font-family:var(--serif); font-size:clamp(20px,2.6vw,26px); margin:0 0 8px; color:var(--ink); font-weight:500;}
+  .insight-sub{font-size:14.5px; color:var(--ink-dim); margin:0; max-width:50ch;}
+  .voice-caption{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:24px;}
+
+  /* nudge cards */
+  .nudge-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px;}
+  @media (max-width:860px){.nudge-grid{grid-template-columns:1fr;}}
+  .nudge-card{
+    background:var(--bg-elev-2); border:1px solid var(--line); padding:22px; display:flex; flex-direction:column; gap:12px;
+  }
+  .nudge-card .tag{
+    font-family:var(--mono); font-size:10.5px; color:var(--slate); text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .nudge-card .title{font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); line-height:1.35; margin:0;}
+  .nudge-card .body{font-size:14.5px; color:var(--ink-dim); line-height:1.5; flex:1; margin:0;}
+  .nudge-cta{
+    display:inline-block; font-family:var(--mono); font-size:12px; color:var(--gold);
+    background:var(--gold-soft); border:1px solid var(--gold-border); padding:9px 13px;
+    border-radius:2px; width:fit-content; cursor:default;
+  }
+  .nudge-rationale{font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin:2px 0 0;}
+
+  /* other relevant work */
+  .work-list{margin-top:8px;}
+  .work-item{padding:24px 0; border-top:1px solid var(--line-soft);}
+  .work-item:first-child{border-top:none;}
+  .work-row{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:8px;}
+  .work-item .cat{font-family:var(--mono); font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.05em;}
+  .work-item .visit{
+    font-family:var(--mono); font-size:12px; color:var(--gold); text-decoration:none; white-space:nowrap;
+    border-bottom:1px solid transparent; transition:border-color 0.2s ease;
+  }
+  .work-item .visit:hover{border-color:var(--gold);}
+  .work-item .name{font-family:var(--serif); font-size:19px; color:var(--ink); margin:0 0 6px;}
+  .work-item .desc{font-size:14.5px; color:var(--ink-dim); margin:0; max-width:62ch;}
+
+  /* closing */
+  .closing-section{padding-bottom:80px;}
+
+  footer{padding:48px 0 64px;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .footer-note{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin:0;}
+  .footer-links{display:flex; gap:26px;}
+  .footer-link{display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink-dim); font-family:var(--mono); font-size:13px; transition:color 0.2s ease;}
+  .footer-link:hover{color:var(--gold);}
+  .footer-link svg{width:15px; height:15px;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><b>BK</b><span class="sep">/</span>Drivetrain</a>
+    <ul class="navlinks">
+      <li><a href="#model">Model</a></li>
+      <li><a href="#adoption">Adoption</a></li>
+      <li><a href="#landscape">Landscape</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#messaging">Messaging</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#model">Model</a>
+  <a href="#adoption">Adoption</a>
+  <a href="#landscape">Landscape</a>
+  <a href="#signals">GTM signals</a>
+  <a href="#voice">Voice of customer</a>
+  <a href="#messaging">Messaging</a>
+  <a href="#nudges">In-product copy</a>
+  <a href="#work">Other work</a>
+</nav>
+
+<main id="top">
+
+  <section class="hero" id="model">
+    <div class="wrap">
+      <p class="eyebrow">Drivetrain &middot; Driver-based planning</p>
+      <h1>Pull one lever.<br>Watch the whole model move.</h1>
+      <p class="hero-sub">The grid below recalculates itself the moment you move one input. That's the entire pitch Drivetrain makes to finance teams, made physical.</p>
+
+      <div class="model-shell">
+        <div class="model-row driver-row">
+          <div class="driver-top">
+            <span class="label">New customers / month</span>
+            <span class="value" id="driverValue">40</span>
+          </div>
+          <div class="slider-track" id="sliderTrack">
+            <div class="slider-fill" id="sliderFill"></div>
+            <div class="slider-handle" id="sliderHandle" tabindex="0" role="slider" aria-label="New customers per month" aria-valuemin="10" aria-valuemax="150" aria-valuenow="40"></div>
+          </div>
+        </div>
+
+        <div class="model-row">
+          <div class="left">
+            <span class="label">New ARR added</span>
+            <span class="formula">= customers &times; $18,000 ACV</span>
+          </div>
+          <span class="value" id="newArrValue">$720,000</span>
+        </div>
+        <div class="model-row">
+          <div class="left">
+            <span class="label">Total ARR</span>
+            <span class="formula">= baseline + new ARR</span>
+          </div>
+          <span class="value" id="totalArrValue">$3.72M</span>
+        </div>
+        <div class="model-row">
+          <div class="left">
+            <span class="label">Net burn / month</span>
+            <span class="formula">= fixed costs &minus; efficiency gain</span>
+          </div>
+          <span class="value" id="burnValue">$332,000</span>
+        </div>
+        <div class="model-row highlight-row">
+          <div class="left">
+            <span class="label">Cash runway</span>
+            <span class="formula">= cash on hand &divide; net burn</span>
+          </div>
+          <span class="value" id="runwayValue">12 mo</span>
+        </div>
+      </div>
+      <p class="model-caption">Illustrative model, built to show the mechanic. Not Drivetrain customer data. Drag the gold handle.</p>
+    </div>
+  </section>
+
+  <section id="adoption">
+    <div class="wrap reveal">
+      <p class="eyebrow">Where usage stalls</p>
+      <h2 class="head">Most teams arrive for the budget. Fewer stay for the model.</h2>
+      <p class="lede">Drivetrain holds the top Reporting and Planning score in G2's mid-market category. The review pattern behind that score is consistent: teams find the reporting layer easy to pick up, and find the jump into deeper modeling and Drive AI noticeably harder. That gap between activation and expansion is a marketing problem before it's a training problem, the data behind this is in the GTM signals section below.</p>
+
+      <div class="funnel">
+        <div class="funnel-stage">
+          <p class="stage-label">Stage 1</p>
+          <p class="stage-name">Connect</p>
+          <div class="bar"><span style="width:92%"></span></div>
+        </div>
+        <div class="funnel-stage">
+          <p class="stage-label">Stage 2</p>
+          <p class="stage-name">Report</p>
+          <div class="bar"><span style="width:78%"></span></div>
+        </div>
+        <div class="funnel-stage gap">
+          <span class="gap-flag">the gap</span>
+          <p class="stage-label">Stage 3</p>
+          <p class="stage-name">Model</p>
+          <div class="bar"><span style="width:38%"></span></div>
+        </div>
+        <div class="funnel-stage">
+          <p class="stage-label">Stage 4</p>
+          <p class="stage-name">Drive AI</p>
+          <div class="bar"><span style="width:21%"></span></div>
+        </div>
+      </div>
+      <p class="funnel-note">Directional shape, drawn from public review patterns. Not internal Drivetrain usage data.</p>
+
+      <h3 class="subhead">Three assets I'd ship first</h3>
+      <ul class="recs">
+        <li>
+          <span class="n">01</span>
+          <p><strong>A feature-discovery nudge</strong> that fires after a team's fourth straight reporting cycle, pointing at one pre-built what-if template instead of the full feature set.</p>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <p><strong>A "first model" case study format</strong>, built around the week a customer ran their first real scenario, not the day they signed the contract.</p>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <p><strong>A lifecycle email introducing Drive AI's Model Generator</strong> right after a customer's first clean data connection, when trust in the platform is at its highest.</p>
+        </li>
+      </ul>
+
+      <h3 class="subhead">Success metrics</h3>
+      <div class="metric-tags">
+        <span class="metric-tag">Model Creation Rate</span>
+        <span class="metric-tag">Time to First Scenario</span>
+        <span class="metric-tag">WAU of Modeling</span>
+        <span class="metric-tag">Drive AI Adoption Rate</span>
+        <span class="metric-tag">Expansion Revenue</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="landscape">
+    <div class="wrap reveal">
+      <p class="eyebrow slate">The landscape</p>
+      <h2 class="head">Fast and deep don't usually sit in the same quadrant.</h2>
+      <p class="lede">Most FP&amp;A tools pick a side. Anaplan and OneStream go deep but take quarters to stand up. Lighter, faster tools trade away multidimensional modeling to stay quick. Drivetrain's pitch, an AI-native compute layer underneath a spreadsheet-familiar grid, is built specifically to avoid that trade-off.</p>
+
+      <div class="map-wrap">
+        <div class="map-box">
+          <span class="axis-label left">Modeling depth &uarr;</span>
+          <span class="axis-label bottom">Implementation speed &rarr;</span>
+          <div class="point" style="left:14%; top:12%;"><span class="dot"></span><span class="pname">Anaplan</span></div>
+          <div class="point" style="left:36%; top:18%;"><span class="dot"></span><span class="pname">OneStream</span></div>
+          <div class="point" style="left:46%; top:44%;"><span class="dot"></span><span class="pname">Adaptive</span></div>
+          <div class="point" style="left:64%; top:26%;"><span class="dot"></span><span class="pname">Pigment</span></div>
+          <div class="point" style="left:76%; top:58%;"><span class="dot"></span><span class="pname">Planful</span></div>
+          <div class="point" style="left:58%; top:76%;"><span class="dot"></span><span class="pname">Abacum / Mosaic</span></div>
+          <div class="point lead" style="left:84%; top:18%;"><span class="dot"></span><span class="pname">Drivetrain</span></div>
+        </div>
+        <div class="map-legend">
+          <p>Drivetrain's own comparison pages stake out the same ground against Anaplan, Adaptive, Pigment, and Mosaic: faster to implement than the enterprise consolidation tools, with more modeling depth than the lighter budgeting tools.</p>
+          <p>Whether that holds at enterprise scale is still the open question. Drivetrain isn't in Gartner's FP&amp;A Magic Quadrant yet.</p>
+        </div>
+      </div>
+      <p class="map-caption">Illustrative positioning, based on public messaging and implementation narratives, not analyst scoring.</p>
+    </div>
+  </section>
+
+  <section id="signals">
+    <div class="wrap reveal">
+      <p class="eyebrow slate">GTM data</p>
+      <h2 class="head">What G2 reviews say before anyone has to ask.</h2>
+      <p class="lede">G2 tags every Drivetrain review with recurring themes pulled from the text itself. Instead of guessing at sentiment, I pulled those theme counts directly. The split is clean, and it lines up with the funnel above.</p>
+
+      <div class="chart">
+        <p class="chart-group-label">Strength signals</p>
+        <div class="chart-row"><span class="chart-label">Ease of use</span><div class="chart-bar"><span style="width:100%"></span></div><span class="chart-count">48</span></div>
+        <div class="chart-row"><span class="chart-label">Reporting efficiency</span><div class="chart-bar"><span style="width:69%"></span></div><span class="chart-count">33</span></div>
+        <div class="chart-row"><span class="chart-label">Report creation</span><div class="chart-bar"><span style="width:69%"></span></div><span class="chart-count">33</span></div>
+        <div class="chart-row"><span class="chart-label">Customer support</span><div class="chart-bar"><span style="width:67%"></span></div><span class="chart-count">32</span></div>
+        <div class="chart-row"><span class="chart-label">Easy integrations</span><div class="chart-bar"><span style="width:48%"></span></div><span class="chart-count">23</span></div>
+
+        <p class="chart-group-label">Friction signals</p>
+        <div class="chart-row friction"><span class="chart-label">Missing features</span><div class="chart-bar"><span style="width:27%"></span></div><span class="chart-count">13</span></div>
+        <div class="chart-row friction"><span class="chart-label">Learning curve</span><div class="chart-bar"><span style="width:27%"></span></div><span class="chart-count">13</span></div>
+        <div class="chart-row friction"><span class="chart-label">Learning difficulty</span><div class="chart-bar"><span style="width:25%"></span></div><span class="chart-count">12</span></div>
+        <div class="chart-row friction"><span class="chart-label">Steep learning curve</span><div class="chart-bar"><span style="width:23%"></span></div><span class="chart-count">11</span></div>
+        <div class="chart-row friction"><span class="chart-label">Difficult learning</span><div class="chart-bar"><span style="width:13%"></span></div><span class="chart-count">6</span></div>
+      </div>
+      <p class="chart-caption">Theme tags as published on Drivetrain's G2 reviews page, generated from verified reviews. Not Drivetrain's internal usage data. Counts checked June 2026, will drift as new reviews come in.</p>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="wrap reveal">
+      <p class="eyebrow">Voice of customer</p>
+      <h2 class="head">What the chart above sounds like in a review.</h2>
+
+      <div class="patterns">
+        <div class="pattern-row">
+          <span class="pattern-tag">Pattern</span>
+          <p>Reporting earns trust fast. Reviewers consistently call out how quickly they had clean reports running, often inside the first few weeks.</p>
+        </div>
+        <div class="pattern-row">
+          <span class="pattern-tag">Pattern</span>
+          <p>Modeling has a real ceiling to climb. The same reviewers who praise reporting flag a learning curve the moment they try to build deeper, multi-driver models.</p>
+        </div>
+        <div class="pattern-row">
+          <span class="pattern-tag">Pattern</span>
+          <p>The AI layer needs a guided first use. Mentions of missing capability cluster less around what Drive AI can do, and more around knowing it's there at all.</p>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <p class="insight-label">PMM insight</p>
+        <p class="insight-text">The messaging challenge isn't awareness, it's confidence.</p>
+        <p class="insight-sub">Every asset in this study is built to close a confidence gap, not an information gap.</p>
+      </div>
+      <p class="voice-caption">Patterns are my synthesis of G2's published review theme tags, not direct quotes from any review.</p>
+    </div>
+  </section>
+
+  <section id="messaging">
+    <div class="wrap reveal">
+      <p class="eyebrow">Asset sample &middot; Messaging</p>
+      <h2 class="head">The MCP launch had the right idea, told to the wrong reader first.</h2>
+      <p class="lede">In October, Drivetrain shipped the first MCP server built for finance, a real technical milestone that lets AI agents like Claude query a company's financial data directly. The release language was written for people who already know what MCP is. Most finance buyers don't, and they don't need to.</p>
+
+      <div class="tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="before">Engineering framing</button>
+          <button class="tab-btn" data-tab="after">Finance buyer framing</button>
+        </div>
+        <div class="tab-panel active" data-panel="before">
+          <p class="quote-block">"An open protocol integration that lets AI agents securely query a company's structured financial data and context, while preserving existing permission boundaries across workflows."</p>
+          <p class="quote-tag">Paraphrased from the October launch release. Written for a reader who already knows what a protocol integration is.</p>
+        </div>
+        <div class="tab-panel" data-panel="after">
+          <p class="quote-block">"Ask your numbers a question the way you'd ask your best analyst. Why did margin slip last quarter? Get a real answer, grounded in your actual data, in seconds, with the same access controls you already trust."</p>
+          <p class="quote-tag">Rewritten for the website and in-app changelog. No mention of the protocol name required to feel the value.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nudges">
+    <div class="wrap reveal">
+      <p class="eyebrow slate">Asset sample &middot; In-product copy</p>
+      <h2 class="head">Adoption copy lives inside the product, not just on the website.</h2>
+      <p class="lede">If the job is moving teams from reporting to modeling, some of the highest-leverage writing never touches the website. Three samples, each aimed at a specific point in the funnel above.</p>
+
+      <div class="nudge-grid">
+        <div class="nudge-card">
+          <span class="tag">Empty state</span>
+          <p class="title">Your data's in. Now give it a job.</p>
+          <p class="body">Connect a second source, or jump straight to your first model. Either way, the grid is ready.</p>
+          <span class="nudge-cta">Build first model</span>
+          <p class="nudge-rationale">Targets: connect &rarr; report handoff.</p>
+        </div>
+        <div class="nudge-card">
+          <span class="tag">Feature discovery</span>
+          <p class="title">Four months closed on Drivetrain. Try asking it a "what if."</p>
+          <p class="body">Pick a driver, headcount, churn, pipeline, and watch next quarter move before it happens.</p>
+          <span class="nudge-cta">Try a what-if template</span>
+          <p class="nudge-rationale">Targets: report &rarr; model expansion.</p>
+        </div>
+        <div class="nudge-card">
+          <span class="tag">Post-model</span>
+          <p class="title">This model is worth showing the room.</p>
+          <p class="body">Turn it into a board-ready view in one click. The model stays live, the deck doesn't go stale.</p>
+          <span class="nudge-cta">Export to board deck</span>
+          <p class="nudge-rationale">Targets: stickiness through shareable output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap reveal">
+      <p class="eyebrow">Other relevant work</p>
+      <h2 class="head">A few other audits and briefs, chosen for fit.</h2>
+
+      <div class="work-list">
+        <div class="work-item">
+          <div class="work-row">
+            <span class="cat">Subscription billing</span>
+            <a class="visit" href="https://bhanuexcalibur.github.io/ChargeBee/" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+          <p class="name">ChargeBee</p>
+          <p class="desc">Pricing page and lifecycle messaging audit for a subscription billing platform, framed around expansion revenue and recovery flows.</p>
+        </div>
+        <div class="work-item">
+          <div class="work-row">
+            <span class="cat">Enterprise ERP</span>
+            <a class="visit" href="https://bhanuexcalibur.github.io/Deltek/" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+          <p class="name">Deltek</p>
+          <p class="desc">GTM positioning brief for project-based ERP software, mapping the buyer journey from project accounting to enterprise rollout.</p>
+        </div>
+        <div class="work-item">
+          <div class="work-row">
+            <span class="cat">Fintech infrastructure</span>
+            <a class="visit" href="https://bhanuexcalibur.github.io/CashFree/" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+          <p class="name">Cashfree</p>
+          <p class="desc">Competitive audit and positioning brief for a payments infrastructure platform serving Indian SMBs and marketplaces.</p>
+        </div>
+        <div class="work-item">
+          <div class="work-row">
+            <span class="cat">Enterprise infrastructure</span>
+            <a class="visit" href="https://bhanuexcalibur.github.io/Canonical/" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+          <p class="name">Canonical</p>
+          <p class="desc">Messaging audit for open-source enterprise infrastructure, rewriting technical positioning for a buyer who isn't an engineer.</p>
+        </div>
+        <div class="work-item">
+          <div class="work-row">
+            <span class="cat">Payments</span>
+            <a class="visit" href="https://bhanuexcalibur.github.io/Stripe/" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+          <p class="name">Stripe</p>
+          <p class="desc">An unsolicited GTM brief built around Stripe's own developer-first positioning, paired with direct outreach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="closing" class="closing-section">
+    <div class="wrap reveal">
+      <p class="eyebrow slate">Why this exists</p>
+      <h2 class="head">Built as strategic work, not a pitch deck.</h2>
+      <p class="lede">Each section above is meant to hold up on its own, whether or not a hiring process is attached to it. If anything here raises a question, that's a better use of a conversation than a cover letter would be.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p class="footer-note">Bhanu Kumar, Product Marketing</p>
+    <div class="footer-links">
+      <a class="footer-link" href="https://www.linkedin.com/in/bhanuexcalibur/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 15l6-6"/>
+          <path d="M13 7l1.5-1.5a3 3 0 1 1 4.24 4.24L17 11.5"/>
+          <path d="M11 17l-1.5 1.5a3 3 0 1 1-4.24-4.24L6.5 12.5"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a class="footer-link" href="https://drive.google.com/file/d/1o8yFuhdDNQdxWLtxuqYVutBbC2cYAGmx/view" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+          <path d="M14 3v4h4"/>
+          <path d="M9 13h6M9 16h6M9 10h3"/>
+        </svg>
+        Resume
+      </a>
+      <a class="footer-link" href="mailto:bhanukumar0902@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>
+          <path d="M3 6.5l9 6 9-6"/>
+        </svg>
+        Email
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var ticking = false;
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(updateProgress); ticking = true; }
+  }, {passive:true});
+
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var scrim = document.getElementById('scrim');
+  function closeMenu(){ mobileMenu.classList.remove('open'); scrim.classList.remove('show'); }
+  hamburger.addEventListener('click', function(){
+    mobileMenu.classList.add('open'); scrim.classList.add('show');
+  });
+  scrim.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  var reveals = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(function(el){ obs.observe(el); });
+
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelector('.tab-panel[data-panel="'+target+'"]').classList.add('active');
+    });
+  });
+
+  var track = document.getElementById('sliderTrack');
+  var handle = document.getElementById('sliderHandle');
+  var fill = document.getElementById('sliderFill');
+  var driverValueEl = document.getElementById('driverValue');
+  var newArrEl = document.getElementById('newArrValue');
+  var totalArrEl = document.getElementById('totalArrValue');
+  var burnEl = document.getElementById('burnValue');
+  var runwayEl = document.getElementById('runwayValue');
+
+  var MIN = 10, MAX = 150;
+  var current = 40;
+  var rafPending = false;
+  var lastDisplayed = {};
+
+  function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function flashIfChanged(el, key, displayValue){
+    if(lastDisplayed[key] !== displayValue){
+      lastDisplayed[key] = displayValue;
+      el.textContent = displayValue;
+      el.classList.remove('flash');
+      requestAnimationFrame(function(){
+        el.classList.add('flash');
+        setTimeout(function(){ el.classList.remove('flash'); }, 420);
+      });
+    }
+  }
+
+  function render(value){
+    var pct = (value - MIN) / (MAX - MIN) * 100;
+    handle.style.left = pct + '%';
+    fill.style.width = pct + '%';
+    handle.setAttribute('aria-valuenow', Math.round(value));
+
+    var newArr = value * 18000;
+    var totalArr = 3000000 + newArr;
+    var burn = Math.max(50000, 380000 - value * 1200);
+    var runway = Math.round(4000000 / burn);
+
+    driverValueEl.textContent = Math.round(value);
+    flashIfChanged(newArrEl, 'newArr', fmt(newArr));
+    flashIfChanged(totalArrEl, 'totalArr', '$' + (totalArr/1000000).toFixed(2) + 'M');
+    flashIfChanged(burnEl, 'burn', fmt(burn));
+    flashIfChanged(runwayEl, 'runway', runway + ' mo');
+  }
+
+  function scheduleRender(value){
+    current = Math.min(MAX, Math.max(MIN, value));
+    if(!rafPending){
+      rafPending = true;
+      requestAnimationFrame(function(){ render(current); rafPending = false; });
+    }
+  }
+
+  function pctToValue(pct){ return MIN + (pct/100) * (MAX - MIN); }
+
+  function getPointerPct(clientX){
+    var rect = track.getBoundingClientRect();
+    var pct = (clientX - rect.left) / rect.width * 100;
+    return Math.min(100, Math.max(0, pct));
+  }
+
+  var dragging = false;
+  function startDrag(e){
+    dragging = true;
+    handle.style.willChange = 'left';
+    moveDrag(e);
+  }
+  function moveDrag(e){
+    if(!dragging) return;
+    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    scheduleRender(pctToValue(getPointerPct(clientX)));
+  }
+  function endDrag(){
+    dragging = false;
+    handle.style.willChange = 'auto';
+  }
+
+  handle.addEventListener('mousedown', startDrag);
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('mouseup', endDrag);
+  handle.addEventListener('touchstart', startDrag, {passive:true});
+  window.addEventListener('touchmove', moveDrag, {passive:true});
+  window.addEventListener('touchend', endDrag);
+
+  track.addEventListener('mousedown', function(e){
+    scheduleRender(pctToValue(getPointerPct(e.clientX)));
+    startDrag(e);
+  });
+
+  handle.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowUp'){ scheduleRender(current + 5); e.preventDefault(); }
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ scheduleRender(current - 5); e.preventDefault(); }
+  });
+
+  render(current);
+
+  function autoDemo(){
+    var steps = [40, 90, 150, 70, 40];
+    var i = 0;
+    function step(){
+      if(i >= steps.length) return;
+      scheduleRender(steps[i]);
+      i++;
+      setTimeout(step, 420);
+    }
+    step();
+  }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    setTimeout(autoDemo, 450);
+  }
+})();
+</script>
+
+</body>
+</html>
